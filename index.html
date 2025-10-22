@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleHub - Revolutionary Beauty Tech Platform</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Libraries -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <style id="app-style">
+    :root {
+      --color-primary: #8B5CF6;
+      --color-secondary: #EC4899;
+      --color-accent: #06B6D4;
+      --color-dark: #1F2937;
+      --color-light: #F8FAFC;
+      --color-success: #10B981;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-accent {
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .bg-primary { background-color: var(--color-primary); }
+    .bg-secondary { background-color: var(--color-secondary); }
+    .bg-accent { background-color: var(--color-accent); }
+    .bg-dark { background-color: var(--color-dark); }
+    .bg-light { background-color: var(--color-light); }
+    .bg-success { background-color: var(--color-success); }
+    
+    .text-primary { color: var(--color-primary); }
+    .text-secondary { color: var(--color-secondary); }
+    .text-accent { color: var(--color-accent); }
+    .text-dark { color: var(--color-dark); }
+    .text-light { color: var(--color-light); }
+    .text-success { color: var(--color-success); }
+    
+    .border-primary { border-color: var(--color-primary); }
+    .border-secondary { border-color: var(--color-secondary); }
+    .border-accent { border-color: var(--color-accent); }
+    
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background-color: #7c4ff0;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.3);
+    }
+    
+    .btn-secondary {
+      background-color: var(--color-secondary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background-color: #e93d8e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(236, 72, 153, 0.3);
+    }
+    
+    .btn-outline {
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-outline:hover {
+      background-color: var(--color-primary);
+      color: white;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .swiper {
+      width: 100%;
+      padding-bottom: 50px;
+    }
+    
+    .navbar-item {
+      position: relative;
+      padding: 0.5rem 1rem;
+      margin: 0 0.25rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .navbar-item::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background-color: var(--color-accent);
+      transition: all 0.3s ease;
+    }
+    
+    .navbar-item:hover::after {
+      width: 80%;
+      left: 10%;
+    }
+    
+    .navbar-item.active::after {
+      width: 80%;
+      left: 10%;
+    }
+    
+    /* Custom styling for the landing page */
+    .hero {
+      min-height: 85vh;
+      background-image: url('https://cdn.pixabay.com/photo/2020/03/26/06/50/cosmetics-4969744_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(31, 41, 55, 0.85), rgba(139, 92, 246, 0.75));
+    }
+    
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #8B5CF6, #EC4899);
+      color: white;
+      font-size: 1.75rem;
+    }
+    
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    
+    /* Dark mode styles */
+    .dark {
+      background-color: var(--color-dark);
+      color: var(--color-light);
+    }
+    
+    .dark .card {
+      background-color: #2d3748;
+      color: var(--color-light);
+    }
+    
+    /* Auth modal styles */
+    .auth-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    .auth-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .auth-container {
+      width: 90%;
+      max-width: 500px;
+      background-color: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    
+    .auth-modal.active .auth-container {
+      transform: translateY(0);
+    }
+    
+    /* Progress dots for multi-step forms */
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #e5e7eb;
+      margin: 0 6px;
+      transition: all 0.3s ease;
+    }
+    
+    .dot.active {
+      background-color: var(--color-primary);
+      transform: scale(1.3);
+    }
+    
+    /* Testimonial card */
+    .testimonial-card {
+      position: relative;
+      padding: 2rem;
+    }
+    
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 5rem;
+      color: rgba(139, 92, 246, 0.1);
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+
+    /* Dashboard navigation */
+    .dashboard-nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .dashboard-nav-item:hover {
+      background-color: rgba(139, 92, 246, 0.1);
+    }
+    
+    .dashboard-nav-item.active {
+      background-color: var(--color-primary);
+      color: white;
+    }
+    
+    .dashboard-nav-item i {
+      margin-right: 0.75rem;
+    }
+    
+    /* Loading indicators */
+    .loading-spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(139, 92, 246, 0.2);
+      border-top-color: var(--color-primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Notification styles */
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      padding: 16px;
+      max-width: 320px;
+      z-index: 1000;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification.success {
+      border-left: 4px solid var(--color-success);
+    }
+    
+    .notification.error {
+      border-left: 4px solid #EF4444;
+    }
+    
+    .notification.info {
+      border-left: 4px solid var(--color-primary);
+    }
+
+    /* Cart badge */
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--color-secondary);
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Auth Pages */
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-divider {
+      position: relative;
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .auth-divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #e5e7eb;
+    }
+
+    .auth-divider span {
+      background: white;
+      padding: 0 1rem;
+      color: #6b7280;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      
+      .hero {
+        min-height: 70vh;
+      }
+      
+      .card {
+        margin: 0.5rem;
+      }
+      
+      .auth-card {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+      
+      .navbar-item {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Hide scrollbar but keep functionality */
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-light">
+  <!-- Authentication Pages -->
+  <div id="auth-pages">
+    <!-- Login Page -->
+    <div id="login-page" class="auth-page">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="flex items-center justify-center mb-4">
+            <span class="text-4xl mr-3 text-primary"><i class="fas fa-spa"></i></span>
+            <span class="text-3xl font-bold gradient-text">StyleHub</span>
+          </div>
+          <h1 class="text-2xl font-bold text-gray-800 mb-2">Welcome Back</h1>
+          <p class="text-gray-600">Sign in to your account to continue</p>
+        </div>
+
+        <form id="login-form">
+          <div class="mb-4">
+            <label for="login-email" class="block text-gray-700 mb-2 font-medium">Email Address</label>
+            <input type="email" id="login-email" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-6">
+            <label for="login-password" class="block text-gray-700 mb-2 font-medium">Password</label>
+            <input type="password" id="login-password" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Enter your password" required>
+          </div>
+          <div class="flex justify-between items-center mb-6">
+            <div class="flex items-center">
+              <input type="checkbox" id="remember-me" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
+              <label for="remember-me" class="ml-2 text-gray-700 text-sm">Remember me</label>
+            </div>
+            <a href="javascript:void(0)" class="text-primary text-sm font-medium hover:text-primary/80 transition-colors">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-primary w-full mb-4 py-3 rounded-xl font-semibold text-lg relative" id="login-button">
+            <span id="login-button-text">Sign In</span>
+            <div id="login-spinner" class="loading-spinner absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 hidden"></div>
+          </button>
+        </form>
+
+        <div class="auth-divider">
+          <span class="text-sm text-gray-500 bg-white px-3">or continue with</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <button type="button" class="flex items-center justify-center border border-gray-300 rounded-xl px-4 py-3 hover:bg-gray-50 transition-colors font-medium">
+            <i class="fab fa-google text-red-500 mr-2"></i> Google
+          </button>
+          <button type="button" class="flex items-center justify-center border border-gray-300 rounded-xl px-4 py-3 hover:bg-gray-50 transition-colors font-medium">
+            <i class="fab fa-facebook-f text-blue-600 mr-2"></i> Facebook
+          </button>
+        </div>
+
+        <div class="text-center">
+          <p class="text-gray-600">Don't have an account? 
+            <a href="javascript:void(0)" onclick="showAuthPage('signup-page')" class="text-primary font-semibold hover:text-primary/80 transition-colors">Sign Up</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="signup-page" class="auth-page hidden">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="flex items-center justify-center mb-4">
+            <span class="text-4xl mr-3 text-primary"><i class="fas fa-spa"></i></span>
+            <span class="text-3xl font-bold gradient-text">StyleHub</span>
+          </div>
+          <h1 class="text-2xl font-bold text-gray-800 mb-2">Create Account</h1>
+          <p class="text-gray-600">Join our beauty community today</p>
+        </div>
+
+        <div class="progress-dots">
+          <div class="dot active" id="dot-1"></div>
+          <div class="dot" id="dot-2"></div>
+          <div class="dot" id="dot-3"></div>
+        </div>
+
+        <!-- Step 1: Account Type -->
+        <div id="signup-step-1" class="signup-step">
+          <h3 class="text-xl font-bold mb-6 text-center text-gray-800">I want to join as a:</h3>
+          <div class="grid grid-cols-1 gap-4 mb-8">
+            <div class="border-2 border-gray-200 rounded-xl p-6 text-center cursor-pointer hover:border-primary hover:shadow-lg transition-all account-type-option" data-type="client">
+              <div class="w-16 h-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-user text-primary text-2xl"></i>
+              </div>
+              <h4 class="font-bold mb-2 text-gray-800">Client</h4>
+              <p class="text-sm text-gray-600">Book services and shop products</p>
+            </div>
+            <div class="border-2 border-gray-200 rounded-xl p-6 text-center cursor-pointer hover:border-primary hover:shadow-lg transition-all account-type-option" data-type="provider">
+              <div class="w-16 h-16 mx-auto bg-secondary/10 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-cut text-secondary text-2xl"></i>
+              </div>
+              <h4 class="font-bold mb-2 text-gray-800">Provider</h4>
+              <p class="text-sm text-gray-600">Offer beauty services</p>
+            </div>
+            <div class="border-2 border-gray-200 rounded-xl p-6 text-center cursor-pointer hover:border-primary hover:shadow-lg transition-all account-type-option" data-type="seller">
+              <div class="w-16 h-16 mx-auto bg-accent/10 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-store text-accent text-2xl"></i>
+              </div>
+              <h4 class="font-bold mb-2 text-gray-800">Seller</h4>
+              <p class="text-sm text-gray-600">Sell beauty products</p>
+            </div>
+          </div>
+          <button id="next-step-1" class="btn-primary w-full py-3 rounded-xl font-semibold text-lg">Continue</button>
+        </div>
+
+        <!-- Step 2: Basic Info -->
+        <div id="signup-step-2" class="signup-step hidden">
+          <h3 class="text-xl font-bold mb-6 text-center text-gray-800">Create your account</h3>
+          <form id="signup-form">
+            <div class="space-y-4 mb-4">
+              <div>
+                <label for="first-name" class="block text-gray-700 mb-2 font-medium">First Name</label>
+                <input type="text" id="first-name" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Enter your first name" required>
+              </div>
+              <div>
+                <label for="last-name" class="block text-gray-700 mb-2 font-medium">Last Name</label>
+                <input type="text" id="last-name" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Enter your last name" required>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label for="signup-email" class="block text-gray-700 mb-2 font-medium">Email Address</label>
+              <input type="email" id="signup-email" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-4">
+              <label for="phone-number" class="block text-gray-700 mb-2 font-medium">Phone Number</label>
+              <input type="tel" id="phone-number" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Enter your phone number" required>
+            </div>
+            <div class="mb-4">
+              <label for="signup-password" class="block text-gray-700 mb-2 font-medium">Password</label>
+              <input type="password" id="signup-password" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Create a password" required>
+            </div>
+            <div class="mb-6">
+              <label for="confirm-password" class="block text-gray-700 mb-2 font-medium">Confirm Password</label>
+              <input type="password" id="confirm-password" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Confirm your password" required>
+            </div>
+            <div class="flex justify-between space-x-4 mb-6">
+              <button type="button" id="back-step-2" class="btn-outline flex-1 py-3 rounded-xl font-semibold">Back</button>
+              <button type="button" id="next-step-2" class="btn-primary flex-1 py-3 rounded-xl font-semibold">Continue</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 3: Beauty Profile -->
+        <div id="signup-step-3" class="signup-step hidden">
+          <h3 class="text-xl font-bold mb-6 text-center text-gray-800">Complete Your Profile</h3>
+          <form id="beauty-profile-form">
+            <div class="mb-4">
+              <label class="block text-gray-700 mb-2 font-medium">What's your skin type?</label>
+              <select id="skin-type" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all">
+                <option value="">Select skin type</option>
+                <option value="normal">Normal</option>
+                <option value="dry">Dry</option>
+                <option value="oily">Oily</option>
+                <option value="combination">Combination</option>
+                <option value="sensitive">Sensitive</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="block text-gray-700 mb-2 font-medium">What's your hair type?</label>
+              <select id="hair-type" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all">
+                <option value="">Select hair type</option>
+                <option value="straight">Straight</option>
+                <option value="wavy">Wavy</option>
+                <option value="curly">Curly</option>
+                <option value="coily">Coily</option>
+              </select>
+            </div>
+            <div class="mb-6">
+              <label class="block text-gray-700 mb-2 font-medium">What are your beauty goals?</label>
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                  <input type="checkbox" id="goal-1" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" value="anti-aging">
+                  <label for="goal-1" class="ml-3 text-gray-700 cursor-pointer">Anti-aging</label>
+                </div>
+                <div class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                  <input type="checkbox" id="goal-2" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" value="hydration">
+                  <label for="goal-2" class="ml-3 text-gray-700 cursor-pointer">Hydration</label>
+                </div>
+                <div class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                  <input type="checkbox" id="goal-3" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" value="acne-treatment">
+                  <label for="goal-3" class="ml-3 text-gray-700 cursor-pointer">Acne Treatment</label>
+                </div>
+                <div class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                  <input type="checkbox" id="goal-4" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" value="hair-growth">
+                  <label for="goal-4" class="ml-3 text-gray-700 cursor-pointer">Hair Growth</label>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-between space-x-4 mb-6">
+              <button type="button" id="back-step-3" class="btn-outline flex-1 py-3 rounded-xl font-semibold">Back</button>
+              <button type="button" id="complete-signup" class="btn-primary flex-1 py-3 rounded-xl font-semibold relative">
+                <span id="signup-button-text">Complete Sign Up</span>
+                <div id="signup-spinner" class="loading-spinner absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 hidden"></div>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="text-center mt-6">
+          <p class="text-gray-600">Already have an account? 
+            <a href="javascript:void(0)" onclick="showAuthPage('login-page')" class="text-primary font-semibold hover:text-primary/80 transition-colors">Sign In</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application (Hidden until authentication) -->
+  <div id="main-app" class="hidden">
+    <!-- Notification Center -->
+    <div id="notification-center" class="fixed top-20 right-4 z-50 w-80 max-h-96 overflow-y-auto hidden">
+      <div class="bg-white rounded-lg shadow-lg border">
+        <div class="p-4 border-b">
+          <h3 class="font-bold">Notifications</h3>
+        </div>
+        <div id="notification-list" class="max-h-80 overflow-y-auto">
+          <!-- Notifications will be added here dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="shopping-cart" class="fixed top-0 right-0 h-full w-96 bg-white shadow-xl z-50 transform translate-x-full transition-transform">
+      <div class="p-4 border-b">
+        <div class="flex justify-between items-center">
+          <h3 class="text-lg font-bold">Your Cart</h3>
+          <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 h-full overflow-y-auto">
+        <div id="cart-items">
+          <!-- Cart items will be added here -->
+        </div>
+        <div class="border-t pt-4 mt-4">
+          <div class="flex justify-between mb-2">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">KSh 0</span>
+          </div>
+          <div class="flex justify-between mb-2">
+            <span>Delivery</span>
+            <span id="cart-delivery">KSh 200</span>
+          </div>
+          <div class="flex justify-between mb-4 font-bold text-lg">
+            <span>Total</span>
+            <span id="cart-total">KSh 200</span>
+          </div>
+          <button class="btn-primary w-full mt-4">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full bg-white shadow-md z-40 px-4 py-3">
+      <div class="container mx-auto">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <a href="javascript:void(0)" class="flex items-center" onclick="showAppSection('landing')">
+              <span class="text-3xl mr-2 text-primary"><i class="fas fa-spa"></i></span>
+              <span class="text-2xl font-bold gradient-text">StyleHub</span>
+            </a>
+          </div>
+          
+          <div class="hidden md:flex space-x-1">
+            <a href="javascript:void(0)" class="navbar-item active" onclick="showAppSection('landing')">Home</a>
+            <a href="javascript:void(0)" class="navbar-item" onclick="showAppSection('services')">Services</a>
+            <a href="javascript:void(0)" class="navbar-item" onclick="showAppSection('marketplace')">Marketplace</a>
+            <a href="javascript:void(0)" class="navbar-item" onclick="showAppSection('styleai')">StyleAI</a>
+            <a href="javascript:void(0)" class="navbar-item">Blog</a>
+          </div>
+          
+          <div class="flex items-center space-x-4">
+            <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100">
+              <i class="fas fa-moon"></i>
+            </button>
+            <button class="relative p-2 rounded-full hover:bg-gray-100" id="cart-button">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cart-count" class="cart-badge">0</span>
+            </button>
+            <button id="notification-button" class="relative p-2 rounded-full hover:bg-gray-100">
+              <i class="fas fa-bell"></i>
+              <span id="notification-count" class="cart-badge hidden">0</span>
+            </button>
+            <button id="user-menu-button" class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100">
+              <img id="user-avatar" src="https://cdn.pixabay.com/photo/2016/11/29/13/14/attractive-1869761_640.jpg" alt="Profile" class="w-8 h-8 rounded-full object-cover">
+              <span id="user-name" class="font-medium hidden md:block">User</span>
+              <i class="fas fa-chevron-down text-gray-500 text-sm"></i>
+            </button>
+            <button class="md:hidden p-2 rounded-full hover:bg-gray-100" id="mobile-menu-button">
+              <i class="fas fa-bars text-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute left-0 right-0 p-4 mt-2">
+        <div class="flex flex-col space-y-3">
+          <a href="javascript:void(0)" class="py-2 px-4 rounded-md hover:bg-gray-100" onclick="showAppSection('landing')">Home</a>
+          <a href="javascript:void(0)" class="py-2 px-4 rounded-md hover:bg-gray-100" onclick="showAppSection('services')">Services</a>
+          <a href="javascript:void(0)" class="py-2 px-4 rounded-md hover:bg-gray-100" onclick="showAppSection('marketplace')">Marketplace</a>
+          <a href="javascript:void(0)" class="py-2 px-4 rounded-md hover:bg-gray-100" onclick="showAppSection('styleai')">StyleAI</a>
+          <a href="javascript:void(0)" class="py-2 px-4 rounded-md hover:bg-gray-100">Blog</a>
+          <a href="javascript:void(0)" class="py-2 px-4 rounded-md hover:bg-gray-100" onclick="logout()">Logout</a>
+        </div>
+      </div>
+    </nav>
+    
+    <!-- Landing Page Content -->
+    <main id="app-landing" class="app-section pt-16">
+      <!-- Hero Section -->
+      <section class="hero relative">
+        <div class="container mx-auto px-6 py-20 relative z-10 flex flex-col items-center justify-center h-full text-center">
+          <h1 class="text-4xl md:text-6xl font-bold text-white mb-6" data-aos="fade-up">Discover Your Beauty Potential</h1>
+          <p class="text-xl md:text-2xl text-white/90 mb-10 max-w-3xl" data-aos="fade-up" data-aos-delay="100">
+            StyleHub connects you with top beauty professionals, premium products, and personalized AI recommendations tailored just for you.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="200">
+            <button class="btn-secondary" onclick="showAppSection('services')">
+              <i class="fas fa-calendar-alt mr-2"></i> Book a Service
+            </button>
+            <button class="btn-outline border-white text-white hover:bg-white hover:text-primary" onclick="showAppSection('styleai')">
+              <i class="fas fa-robot mr-2"></i> Try StyleAI
+            </button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Features Section -->
+      <section class="py-20 px-6">
+        <div class="container mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">Your Complete Beauty Ecosystem</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+              StyleHub brings together everything you need for your beauty journey in one seamless platform
+            </p>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Service Nexus -->
+            <div class="card p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+              <div class="feature-icon mx-auto">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-4">Service Nexus</h3>
+              <p class="text-gray-600 mb-6">
+                Book appointments with top beauty professionals in your area. From haircuts to makeup, find all services with real-time availability.
+              </p>
+              <a href="javascript:void(0)" class="text-primary font-semibold flex items-center justify-center" onclick="showAppSection('services')">
+                Explore Services <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+            
+            <!-- Marketplace Hub -->
+            <div class="card p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+              <div class="feature-icon mx-auto">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-4">Marketplace Hub</h3>
+              <p class="text-gray-600 mb-6">
+                Shop verified beauty products from trusted sellers. Our escrow system ensures secure transactions every time.
+              </p>
+              <a href="javascript:void(0)" class="text-primary font-semibold flex items-center justify-center" onclick="showAppSection('marketplace')">
+                Shop Products <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+            
+            <!-- StyleAI Intelligence -->
+            <div class="card p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+              <div class="feature-icon mx-auto">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-4">StyleAI Intelligence</h3>
+              <p class="text-gray-600 mb-6">
+                Get personalized beauty recommendations powered by AI. From skincare routines to style suggestions tailored to your unique profile.
+              </p>
+              <a href="javascript:void(0)" class="text-primary font-semibold flex items-center justify-center" onclick="showAppSection('styleai')">
+                Get Recommendations <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- How It Works Section -->
+      <section class="py-20 px-6 bg-gray-50">
+        <div class="container mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">How StyleHub Works</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+              Join thousands of users who have transformed their beauty experience
+            </p>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+            <!-- Step 1 -->
+            <div class="step-item" data-aos="fade-up" data-aos-delay="100">
+              <div class="step-number">1</div>
+              <h3 class="text-xl font-bold mb-3">Create Your Profile</h3>
+              <p class="text-gray-600">
+                Sign up and complete your beauty profile to get personalized recommendations
+              </p>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="step-item" data-aos="fade-up" data-aos-delay="200">
+              <div class="step-number">2</div>
+              <h3 class="text-xl font-bold mb-3">Discover Services</h3>
+              <p class="text-gray-600">
+                Browse top-rated professionals and services in your area
+              </p>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="step-item" data-aos="fade-up" data-aos-delay="300">
+              <div class="step-number">3</div>
+              <h3 class="text-xl font-bold mb-3">Book & Pay Securely</h3>
+              <p class="text-gray-600">
+                Schedule appointments and pay through our secure platform
+              </p>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="step-item" data-aos="fade-up" data-aos-delay="400">
+              <div class="step-number">4</div>
+              <h3 class="text-xl font-bold mb-3">Enjoy & Share</h3>
+              <p class="text-gray-600">
+                Experience great service, leave reviews, and share your journey
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Testimonials Section -->
+      <section class="py-20 px-6">
+        <div class="container mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">What Our Users Say</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+              Join thousands of satisfied users who have transformed their beauty experience
+            </p>
+          </div>
+          
+          <div class="swiper testimonialSwiper" data-aos="fade-up" data-aos-delay="200">
+            <div class="swiper-wrapper">
+              <!-- Testimonial 1 -->
+              <div class="swiper-slide">
+                <div class="testimonial-card card h-full">
+                  <div class="mb-6">
+                    <div class="flex items-center mb-4">
+                      <img src="https://cdn.pixabay.com/photo/2018/01/15/07/51/woman-3083383_640.jpg" alt="User" class="w-16 h-16 rounded-full object-cover mr-4">
+                      <div>
+                        <h4 class="text-xl font-bold">Sarah Johnson</h4>
+                        <div class="flex text-yellow-400">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="text-gray-600">
+                      "StyleHub transformed my beauty routine! The AI recommendations were spot-on, and I found an amazing hairstylist through the platform. The booking process was seamless."
+                    </p>
+                  </div>
+                  <p class="text-sm text-gray-500 font-semibold">Client • Nairobi</p>
+                </div>
+              </div>
+              
+              <!-- Testimonial 2 -->
+              <div class="swiper-slide">
+                <div class="testimonial-card card h-full">
+                  <div class="mb-6">
+                    <div class="flex items-center mb-4">
+                      <img src="https://cdn.pixabay.com/photo/2016/11/29/13/14/attractive-1869761_640.jpg" alt="User" class="w-16 h-16 rounded-full object-cover mr-4">
+                      <div>
+                        <h4 class="text-xl font-bold">Michael Rodriguez</h4>
+                        <div class="flex text-yellow-400">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star-half-alt"></i>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="text-gray-600">
+                      "As a barber, StyleHub has helped me grow my client base by 40% in just three months. The business analytics tools are incredibly helpful for tracking my growth."
+                    </p>
+                  </div>
+                  <p class="text-sm text-gray-500 font-semibold">Provider • Mombasa</p>
+                </div>
+              </div>
+              
+              <!-- Testimonial 3 -->
+              <div class="swiper-slide">
+                <div class="testimonial-card card h-full">
+                  <div class="mb-6">
+                    <div class="flex items-center mb-4">
+                      <img src="https://cdn.pixabay.com/photo/2019/11/03/20/11/portrait-4599553_640.jpg" alt="User" class="w-16 h-16 rounded-full object-cover mr-4">
+                      <div>
+                        <h4 class="text-xl font-bold">Priya Patel</h4>
+                        <div class="flex text-yellow-400">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="text-gray-600">
+                      "The marketplace on StyleHub has been a game-changer for my skincare brand. The escrow system gives my customers confidence, and I've seen a huge increase in repeat purchases."
+                    </p>
+                  </div>
+                  <p class="text-sm text-gray-500 font-semibold">Seller • Kisumu</p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Download App Section -->
+      <section class="py-20 px-6 gradient-bg text-white">
+        <div class="container mx-auto">
+          <div class="flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+              <h2 class="text-3xl md:text-4xl font-bold mb-4">Get the StyleHub App</h2>
+              <p class="text-xl mb-8 text-white/80">
+                Download our app for a seamless beauty experience on the go. Book services, shop products, and get AI recommendations anytime, anywhere.
+              </p>
+              <div class="flex space-x-4">
+                <a href="javascript:void(0)" class="bg-white text-dark py-3 px-5 rounded-lg flex items-center">
+                  <i class="fab fa-apple text-3xl mr-3"></i>
+                  <div>
+                    <div class="text-xs">Download on the</div>
+                    <div class="text-lg font-bold">App Store</div>
+                  </div>
+                </a>
+                <a href="javascript:void(0)" class="bg-white text-dark py-3 px-5 rounded-lg flex items-center">
+                  <i class="fab fa-google-play text-3xl mr-3"></i>
+                  <div>
+                    <div class="text-xs">Get it on</div>
+                    <div class="text-lg font-bold">Google Play</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
+              <img src="https://cdn.pixabay.com/photo/2017/01/22/12/07/imac-1999636_640.png" alt="StyleHub App" class="w-full max-w-md">
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Services Page -->
+    <main id="app-services" class="app-section hidden pt-20 pb-10 px-4">
+      <div class="container mx-auto">
+        <div class="mb-10">
+          <h1 class="text-3xl md:text-4xl font-bold mb-4">Beauty Services</h1>
+          <p class="text-lg text-gray-600">Book appointments with top-rated beauty professionals in your area</p>
+        </div>
+        
+        <!-- Service Categories -->
+        <div class="mb-10">
+          <h2 class="text-2xl font-bold mb-6">Service Categories</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="card p-6 text-center cursor-pointer hover:shadow-lg transition-all" onclick="filterServices('hair')">
+              <div class="w-16 h-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                <i class="fas fa-cut text-primary text-2xl"></i>
+              </div>
+              <h3 class="font-bold">Hair Services</h3>
+            </div>
+            <div class="card p-6 text-center cursor-pointer hover:shadow-lg transition-all" onclick="filterServices('skincare')">
+              <div class="w-16 h-16 mx-auto bg-secondary/10 rounded-full flex items-center justify-center mb-3">
+                <i class="fas fa-spa text-secondary text-2xl"></i>
+              </div>
+              <h3 class="font-bold">Skincare</h3>
+            </div>
+            <div class="card p-6 text-center cursor-pointer hover:shadow-lg transition-all" onclick="filterServices('makeup')">
+              <div class="w-16 h-16 mx-auto bg-accent/10 rounded-full flex items-center justify-center mb-3">
+                <i class="fas fa-paint-brush text-accent text-2xl"></i>
+              </div>
+              <h3 class="font-bold">Makeup</h3>
+            </div>
+            <div class="card p-6 text-center cursor-pointer hover:shadow-lg transition-all" onclick="filterServices('nails')">
+              <div class="w-16 h-16 mx-auto bg-yellow-100 rounded-full flex items-center justify-center mb-3">
+                <i class="fas fa-hand-sparkles text-yellow-500 text-2xl"></i>
+              </div>
+              <h3 class="font-bold">Nails</h3>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Service Listings -->
+        <div class="mb-10">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Available Services</h2>
+            <div class="flex items-center space-x-4">
+              <select id="location-filter" class="border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:border-primary">
+                <option>All Locations</option>
+                <option>Nairobi</option>
+                <option>Mombasa</option>
+                <option>Kisumu</option>
+                <option>Nakuru</option>
+              </select>
+              <select id="price-filter" class="border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:border-primary">
+                <option>Any Price</option>
+                <option>Under KSh 1,000</option>
+                <option>KSh 1,000 - 3,000</option>
+                <option>KSh 3,000 - 5,000</option>
+                <option>Above KSh 5,000</option>
+              </select>
+            </div>
+          </div>
+          
+          <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Services will be dynamically loaded here -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Client Dashboard -->
+    <main id="app-client-dashboard" class="app-section hidden pt-20 pb-10 px-4">
+      <div class="container mx-auto">
+        <div class="flex flex-col md:flex-row">
+          <!-- Sidebar -->
+          <div class="md:w-1/4 mb-6 md:mb-0">
+            <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+              <div class="flex items-center mb-6">
+                <img id="client-avatar" src="https://cdn.pixabay.com/photo/2016/11/29/13/14/attractive-1869761_640.jpg" alt="Profile" class="w-16 h-16 rounded-full object-cover mr-4">
+                <div>
+                  <h3 id="client-name" class="text-xl font-bold">Alex Johnson</h3>
+                  <p class="text-gray-500">Client</p>
+                </div>
+              </div>
+              <div class="border-t border-gray-200 pt-4">
+                <div class="dashboard-nav-item active" onclick="showDashboardSection('overview')">
+                  <i class="fas fa-home"></i> Dashboard
+                </div>
+                <div class="dashboard-nav-item" onclick="showDashboardSection('appointments')">
+                  <i class="fas fa-calendar-alt"></i> Appointments
+                </div>
+                <div class="dashboard-nav-item" onclick="showDashboardSection('beauty-dna')">
+                  <i class="fas fa-dna"></i> Beauty DNA
+                </div>
+                <div class="dashboard-nav-item" onclick="showDashboardSection('favorites')">
+                  <i class="fas fa-heart"></i> Favorites
+                </div>
+                <div class="dashboard-nav-item" onclick="showDashboardSection('orders')">
+                  <i class="fas fa-shopping-bag"></i> Orders
+                </div>
+                <div class="dashboard-nav-item" onclick="showDashboardSection('settings')">
+                  <i class="fas fa-cog"></i> Settings
+                </div>
+                <div class="dashboard-nav-item" onclick="logout()">
+                  <i class="fas fa-sign-out-alt"></i> Logout
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Main Content -->
+          <div class="md:w-3/4 md:pl-8">
+            <!-- Overview Section -->
+            <div id="dashboard-overview" class="dashboard-section">
+              <h1 id="dashboard-welcome" class="text-3xl font-bold mb-8">Welcome back!</h1>
+              
+              <!-- Stats Overview -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="card p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-600">Upcoming Appointments</h3>
+                    <span class="text-primary bg-primary/10 p-2 rounded-full">
+                      <i class="fas fa-calendar-check"></i>
+                    </span>
+                  </div>
+                  <p id="upcoming-count" class="text-3xl font-bold">0</p>
+                  <p class="text-sm text-gray-500 mt-2">Next: No upcoming appointments</p>
+                </div>
+                
+                <div class="card p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-600">Beauty Score</h3>
+                    <span class="text-secondary bg-secondary/10 p-2 rounded-full">
+                      <i class="fas fa-star"></i>
+                    </span>
+                  </div>
+                  <p id="beauty-score" class="text-3xl font-bold">0%</p>
+                  <p class="text-sm text-gray-500 mt-2">Based on your Beauty DNA</p>
+                </div>
+                
+                <div class="card p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-600">Loyalty Points</h3>
+                    <span class="text-accent bg-accent/10 p-2 rounded-full">
+                      <i class="fas fa-gem"></i>
+                    </span>
+                  </div>
+                  <p id="loyalty-points" class="text-3xl font-bold">0</p>
+                  <p class="text-sm text-gray-500 mt-2">Redeem for discounts</p>
+                </div>
+                
+                <div class="card p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-600">Wallet Balance</h3>
+                    <span class="text-green-500 bg-green-100 p-2 rounded-full">
+                      <i class="fas fa-wallet"></i>
+                    </span>
+                  </div>
+                  <p id="wallet-balance" class="text-3xl font-bold">KSh 0</p>
+                  <p class="text-sm text-gray-500 mt-2">Available for bookings</p>
+                </div>
+              </div>
+              
+              <!-- Upcoming Appointments -->
+              <div class="mb-10">
+                <div class="flex justify-between items-center mb-5">
+                  <h2 class="text-2xl font-bold">Upcoming Appointments</h2>
+                  <a href="javascript:void(0)" class="text-primary font-semibold" onclick="showDashboardSection('appointments')">View All</a>
+                </div>
+                <div id="upcoming-appointments" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <!-- Appointments will be loaded here -->
+                </div>
+              </div>
+              
+              <!-- AI Recommendations -->
+              <div class="mb-10">
+                <div class="flex justify-between items-center mb-5">
+                  <h2 class="text-2xl font-bold">Personalized Recommendations</h2>
+                  <a href="javascript:void(0)" class="text-primary font-semibold">View All</a>
+                </div>
+                <div id="ai-recommendations" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <!-- Recommendations will be loaded here -->
+                </div>
+              </div>
+            </div>
+            
+            <!-- Appointments Section -->
+            <div id="dashboard-appointments" class="dashboard-section hidden">
+              <h2 class="text-2xl font-bold mb-6">Your Appointments</h2>
+              <div id="appointments-list" class="space-y-6">
+                <!-- Appointments will be loaded here -->
+              </div>
+            </div>
+            
+            <!-- Beauty DNA Section -->
+            <div id="dashboard-beauty-dna" class="dashboard-section hidden">
+              <h2 class="text-2xl font-bold mb-6">Your Beauty DNA</h2>
+              <div class="card p-6">
+                <div id="beauty-dna-content">
+                  <!-- Beauty DNA will be loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Provider Dashboard -->
+    <main id="app-provider-dashboard" class="app-section hidden pt-20 pb-10 px-4">
+      <div class="container mx-auto">
+        <div class="flex flex-col md:flex-row">
+          <!-- Sidebar -->
+          <div class="md:w-1/4 mb-6 md:mb-0">
+            <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+              <div class="flex items-center mb-6">
+                <img id="provider-avatar" src="https://cdn.pixabay.com/photo/2017/08/01/01/33/beanie-2562646_640.jpg" alt="Profile" class="w-16 h-16 rounded-full object-cover mr-4">
+                <div>
+                  <h3 id="provider-name" class="text-xl font-bold">Mark Wilson</h3>
+                  <p class="text-gray-500">Hair Stylist</p>
+                </div>
+              </div>
+              <div class="border-t border-gray-200 pt-4">
+                <div class="dashboard-nav-item active" onclick="showProviderSection('overview')">
+                  <i class="fas fa-home"></i> Dashboard
+                </div>
+                <div class="dashboard-nav-item" onclick="showProviderSection('appointments')">
+                  <i class="fas fa-calendar-alt"></i> Appointments
+                </div>
+                <div class="dashboard-nav-item" onclick="showProviderSection('clients')">
+                  <i class="fas fa-users"></i> Clients
+                </div>
+                <div class="dashboard-nav-item" onclick="showProviderSection('services')">
+                  <i class="fas fa-scissors"></i> Services
+                </div>
+                <div class="dashboard-nav-item" onclick="showProviderSection('analytics')">
+                  <i class="fas fa-chart-line"></i> Analytics
+                </div>
+                <div class="dashboard-nav-item" onclick="showProviderSection('settings')">
+                  <i class="fas fa-cog"></i> Settings
+                </div>
+                <div class="dashboard-nav-item" onclick="logout()">
+                  <i class="fas fa-sign-out-alt"></i> Logout
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Main Content -->
+          <div class="md:w-3/4 md:pl-8">
+            <!-- Overview Section -->
+            <div id="provider-overview" class="provider-section">
+              <h1 id="provider-welcome" class="text-3xl font-bold mb-8">Welcome back!</h1>
+              
+              <!-- Stats Overview -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="card p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-600">Today's Bookings</h3>
+                    <span class="text-primary bg-primary/10 p-2 rounded-full">
+                      <i class="fas fa-calendar-check"></i>
+                    </span>
+                  </div>
+                  <p id="today-bookings" class="text-3xl font-bold">0</p>
+                  <p class="text-sm text-gray-500 mt-2">
+                    <span id="bookings-change" class="text-success"><i class="fas fa-arrow-up"></i> 0%</span> vs last week
+                  </p>
+                </div>
+                
+                <div class="card p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-600">This Week's Revenue</h3>
+                    <span class="text-secondary bg-secondary/10 p-2 rounded-full">
+                      <i class="fas fa-money-bill-wave"></i>
+                    </span>
+                  </div>
+                  <p id="week-revenue" class="text-3xl font-bold">KSh 0</p>
+                  <p class="text-sm text-gray-500 mt-2">
+                    <span id="revenue-change" class="text-success"><i class="fas fa-arrow-up"></i> 0%</span> vs last week
+                  </p>
+                </div>
+                
+                <div class="card p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-600">New Clients</h3>
+                    <span class="text-accent bg-accent/10 p-2 rounded-full">
+                      <i class="fas fa-user-plus"></i>
+                    </span>
+                  </div>
+                  <p id="new-clients" class="text-3xl font-bold">0</p>
+                  <p class="text-sm text-gray-500 mt-2">
+                    <span id="clients-change" class="text-success"><i class="fas fa-arrow-up"></i> 0%</span> vs last month
+                  </p>
+                </div>
+                
+                <div class="card p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-600">Average Rating</h3>
+                    <span class="text-yellow-500 bg-yellow-100 p-2 rounded-full">
+                      <i class="fas fa-star"></i>
+                    </span>
+                  </div>
+                  <p id="average-rating" class="text-3xl font-bold">0.0</p>
+                  <p class="text-sm text-gray-500 mt-2">
+                    Based on <span id="reviews-count">0</span> reviews
+                  </p>
+                </div>
+              </div>
+              
+              <!-- Today's Schedule -->
+              <div class="mb-10">
+                <div class="flex justify-between items-center mb-5">
+                  <h2 class="text-2xl font-bold">Today's Schedule</h2>
+                  <a href="javascript:void(0)" class="text-primary font-semibold">View Full Calendar</a>
+                </div>
+                <div id="today-schedule" class="card overflow-hidden">
+                  <!-- Today's schedule will be loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Marketplace -->
+    <main id="app-marketplace" class="app-section hidden pt-20 pb-10 px-4">
+      <div class="container mx-auto">
+        <div class="flex flex-col md:flex-row">
+          <!-- Filters Sidebar -->
+          <div class="md:w-1/4 mb-6 md:mb-0">
+            <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+              <h3 class="text-xl font-bold mb-6">Filter Products</h3>
+              
+              <!-- Search -->
+              <div class="mb-6">
+                <div class="relative">
+                  <input type="text" placeholder="Search products..." class="w-full border border-gray-300 rounded-lg py-2 px-4 pl-10 focus:outline-none focus:border-primary">
+                  <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+              </div>
+              
+              <!-- Categories -->
+              <div class="mb-6">
+                <h4 class="font-bold mb-3">Categories</h4>
+                <div class="space-y-2">
+                  <div class="flex items-center">
+                    <input type="checkbox" id="cat-skincare" class="mr-2">
+                    <label for="cat-skincare">Skincare</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" id="cat-makeup" class="mr-2">
+                    <label for="cat-makeup">Makeup</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" id="cat-haircare" class="mr-2">
+                    <label for="cat-haircare">Haircare</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" id="cat-fragrance" class="mr-2">
+                    <label for="cat-fragrance">Fragrance</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" id="cat-tools" class="mr-2">
+                    <label for="cat-tools">Tools</label>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Price Range -->
+              <div class="mb-6">
+                <h4 class="font-bold mb-3">Price Range</h4>
+                <div class="space-y-2">
+                  <div class="flex items-center">
+                    <input type="radio" name="price" id="price-all" class="mr-2">
+                    <label for="price-all">All Prices</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="radio" name="price" id="price-under-1000" class="mr-2">
+                    <label for="price-under-1000">Under KSh 1,000</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="radio" name="price" id="price-1000-3000" class="mr-2">
+                    <label for="price-1000-3000">KSh 1,000 - KSh 3,000</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="radio" name="price" id="price-3000-5000" class="mr-2">
+                    <label for="price-3000-5000">KSh 3,000 - KSh 5,000</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="radio" name="price" id="price-above-5000" class="mr-2">
+                    <label for="price-above-5000">Above KSh 5,000</label>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Rating -->
+              <div class="mb-6">
+                <h4 class="font-bold mb-3">Rating</h4>
+                <div class="space-y-2">
+                  <div class="flex items-center">
+                    <input type="radio" name="rating" id="rating-any" class="mr-2">
+                    <label for="rating-any">Any Rating</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="radio" name="rating" id="rating-4plus" class="mr-2">
+                    <label for="rating-4plus">4+ Stars</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="radio" name="rating" id="rating-3plus" class="mr-2">
+                    <label for="rating-3plus">3+ Stars</label>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Seller Type -->
+              <div class="mb-6">
+                <h4 class="font-bold mb-3">Seller Verification</h4>
+                <div class="space-y-2">
+                  <div class="flex items-center">
+                    <input type="checkbox" id="seller-all" class="mr-2">
+                    <label for="seller-all">All Sellers</label>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" id="seller-verified" class="mr-2">
+                    <label for="seller-verified">Verified Sellers Only</label>
+                  </div>
+                </div>
+              </div>
+              
+              <button class="btn-primary w-full">Apply Filters</button>
+            </div>
+          </div>
+          
+          <!-- Product Grid -->
+          <div class="md:w-3/4 md:pl-8">
+            <div class="flex justify-between items-center mb-8">
+              <h1 class="text-3xl font-bold">Marketplace</h1>
+              <div class="flex items-center">
+                <span class="mr-2 text-gray-600">Sort by:</span>
+                <select class="border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:border-primary">
+                  <option>Featured</option>
+                  <option>Price: Low to High</option>
+                  <option>Price: High to Low</option>
+                  <option>Rating</option>
+                  <option>Newest</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Featured Categories -->
+            <div class="mb-10">
+              <h2 class="text-2xl font-bold mb-6">Featured Categories</h2>
+              <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <a href="javascript:void(0)" class="card p-4 text-center hover:shadow-lg">
+                  <div class="w-16 h-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-spa text-primary text-2xl"></i>
+                  </div>
+                  <h3 class="font-bold">Skincare</h3>
+                </a>
+                <a href="javascript:void(0)" class="card p-4 text-center hover:shadow-lg">
+                  <div class="w-16 h-16 mx-auto bg-secondary/10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-paint-brush text-secondary text-2xl"></i>
+                  </div>
+                  <h3 class="font-bold">Makeup</h3>
+                </a>
+                <a href="javascript:void(0)" class="card p-4 text-center hover:shadow-lg">
+                  <div class="w-16 h-16 mx-auto bg-accent/10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-cut text-accent text-2xl"></i>
+                  </div>
+                  <h3 class="font-bold">Haircare</h3>
+                </a>
+                <a href="javascript:void(0)" class="card p-4 text-center hover:shadow-lg">
+                  <div class="w-16 h-16 mx-auto bg-yellow-100 rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-spray-can text-yellow-500 text-2xl"></i>
+                  </div>
+                  <h3 class="font-bold">Fragrance</h3>
+                </a>
+                <a href="javascript:void(0)" class="card p-4 text-center hover:shadow-lg">
+                  <div class="w-16 h-16 mx-auto bg-green-100 rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-tools text-green-500 text-2xl"></i>
+                  </div>
+                  <h3 class="font-bold">Tools</h3>
+                </a>
+              </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="mb-10">
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Popular Products</h2>
+                <a href="javascript:void(0)" class="text-primary font-semibold">View All</a>
+              </div>
+              <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Products will be loaded here -->
+              </div>
+              
+              <div class="mt-10 flex justify-center">
+                <button class="btn-outline">Load More Products</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- StyleAI -->
+    <main id="app-styleai" class="app-section hidden pt-20 pb-10 px-4">
+      <div class="container mx-auto">
+        <div class="mb-10 text-center">
+          <h1 class="text-3xl md:text-4xl font-bold mb-4">StyleAI Beauty Assistant</h1>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Get personalized beauty recommendations, try virtual styles, and discover your unique Beauty DNA
+          </p>
+        </div>
+        
+        <!-- Beauty DNA Analysis Card -->
+        <div class="card p-8 mb-10">
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0 md:mr-10">
+              <h2 class="text-2xl font-bold mb-4">Discover Your Beauty DNA</h2>
+              <p class="text-gray-600 mb-6">
+                Our advanced AI analyzes your features, preferences, and concerns to create your unique beauty profile. Complete the quiz to get personalized recommendations.
+              </p>
+              <div class="mb-6">
+                <div class="flex items-center mb-3">
+                  <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span>Skin analysis and recommendations</span>
+                </div>
+                <div class="flex items-center mb-3">
+                  <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span>Hair type assessment and care routine</span>
+                </div>
+                <div class="flex items-center mb-3">
+                  <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span>Personal style profile creation</span>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span>Custom product and service matching</span>
+                </div>
+              </div>
+              <button class="btn-primary" onclick="startBeautyQuiz()">
+                <i class="fas fa-dna mr-2"></i> Start Beauty DNA Quiz
+              </button>
+            </div>
+            <div class="md:w-1/2">
+              <img src="https://cdn.pixabay.com/photo/2019/10/05/13/23/beauty-4528433_640.jpg" alt="Beauty DNA" class="rounded-lg shadow-lg w-full">
+            </div>
+          </div>
+        </div>
+        
+        <!-- More StyleAI content would go here -->
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-20 pb-10">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-16">
+          <div>
+            <div class="flex items-center mb-6">
+              <span class="text-2xl mr-2 text-accent"><i class="fas fa-spa"></i></span>
+              <span class="text-xl font-bold">StyleHub</span>
+            </div>
+            <p class="text-gray-400 mb-6">
+              Connecting beauty professionals, clients, and sellers through a revolutionary beauty tech platform.
+            </p>
+            <div class="flex space-x-4">
+              <a href="javascript:void(0)" class="text-white hover:text-accent">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="javascript:void(0)" class="text-white hover:text-accent">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="javascript:void(0)" class="text-white hover:text-accent">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="javascript:void(0)" class="text-white hover:text-accent">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+            <ul class="space-y-4">
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white" onclick="showAppSection('landing')">Home</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white" onclick="showAppSection('services')">Services</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white" onclick="showAppSection('marketplace')">Marketplace</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white" onclick="showAppSection('styleai')">StyleAI</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-6">Support</h3>
+            <ul class="space-y-4">
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Help Center</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Safety Center</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Community Guidelines</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+              <li><a href="javascript:void(0)" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-6">Get in Touch</h3>
+            <div class="space-y-4">
+              <p class="flex items-start">
+                <i class="fas fa-map-marker-alt text-accent mt-1 mr-3"></i>
+                <span class="text-gray-400">123 Beauty Boulevard, Nairobi, Kenya</span>
+              </p>
+              <p class="flex items-start">
+                <i class="fas fa-phone-alt text-accent mt-1 mr-3"></i>
+                <span class="text-gray-400">+254 712 345 678</span>
+              </p>
+              <p class="flex items-start">
+                <i class="fas fa-envelope text-accent mt-1 mr-3"></i>
+                <span class="text-gray-400">hello@stylehub.com</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-gray-700 pt-10">
+          <div class="flex flex-col md:flex-row items-center justify-between">
+            <p class="text-gray-400 mb-4 md:mb-0">© 2025 StyleHub. All rights reserved.</p>
+            <div class="flex space-x-6">
+              <a href="javascript:void(0)" class="text-gray-400 hover:text-white text-sm">Terms</a>
+              <a href="javascript:void(0)" class="text-gray-400 hover:text-white text-sm">Privacy</a>
+              <a href="javascript:void(0)" class="text-gray-400 hover:text-white text-sm">Cookies</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    // Supabase Configuration
+    const SUPABASE_URL = 'https://bmmpfonjogpctkpkagbg.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJtbXBmb25qb2dwY3RrcGthZ2JnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjExMjEyNjQsImV4cCI6MjA3NjY5NzI2NH0.f_0cVNyOda_XllD_iXQCJ_R8Ace5zKMNR_UC2geKdVA';
+    
+    // Initialize Supabase
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out',
+      once: true
+    });
+
+    // Global Variables
+    let currentUser = null;
+    let selectedAccountType = null;
+
+    // Notification System
+    class NotificationSystem {
+      static show(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `notification ${type} show`;
+        notification.innerHTML = `
+          <div class="flex items-center">
+            <i class="fas fa-${this.getIcon(type)} mr-3 text-${type === 'success' ? 'green' : type === 'error' ? 'red' : 'blue'}-500"></i>
+            <span>${message}</span>
+          </div>
+        `;
+        document.getElementById('notification-center').appendChild(notification);
+        
+        setTimeout(() => {
+          notification.classList.remove('show');
+          setTimeout(() => notification.remove(), 300);
+        }, 5000);
+      }
+
+      static getIcon(type) {
+        const icons = {
+          success: 'check-circle',
+          error: 'exclamation-circle',
+          info: 'info-circle'
+        };
+        return icons[type] || 'info-circle';
+      }
+    }
+
+    // Auth Manager
+    class AuthManager {
+      static async signUp(userData, beautyProfile) {
+        try {
+          // Create auth user
+          const { data: authData, error: authError } = await supabase.auth.signUp({
+            email: userData.email,
+            password: userData.password,
+            options: {
+              data: {
+                first_name: userData.firstName,
+                last_name: userData.lastName,
+                user_type: userData.type
+              }
+            }
+          });
+          
+          if (authError) throw authError;
+          
+          // Create user profile in database
+          const { data: profileData, error: profileError } = await supabase
+            .from('users')
+            .insert([
+              {
+                id: authData.user.id,
+                user_type: userData.type,
+                first_name: userData.firstName,
+                last_name: userData.lastName,
+                phone: userData.phone
+              }
+            ]);
+            
+          if (profileError) throw profileError;
+          
+          // Create beauty profile if user is a client
+          if (userData.type === 'client' && beautyProfile) {
+            const { error: beautyError } = await supabase
+              .from('beauty_profiles')
+              .insert([
+                {
+                  user_id: authData.user.id,
+                  skin_type: beautyProfile.skinType,
+                  hair_type: beautyProfile.hairType,
+                  concerns: beautyProfile.concerns
+                }
+              ]);
+              
+            if (beautyError) throw beautyError;
+          }
+          
+          // Create provider profile if user is a provider
+          if (userData.type === 'provider') {
+            const { error: providerError } = await supabase
+              .from('providers')
+              .insert([
+                {
+                  user_id: authData.user.id,
+                  business_name: `${userData.firstName}'s Business`,
+                  is_verified: false,
+                  is_available: true
+                }
+              ]);
+              
+            if (providerError) throw providerError;
+          }
+          
+          return { success: true, user: authData.user };
+        } catch (error) {
+          console.error('Sign up error:', error);
+          return { success: false, error: error.message };
+        }
+      }
+      
+      static async signIn(email, password) {
+        try {
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email,
+            password
+          });
+          
+          if (error) throw error;
+          
+          // Get user profile from database
+          const { data: userData, error: userError } = await supabase
+            .from('users')
+            .select('*')
+            .eq('id', data.user.id)
+            .single();
+            
+          if (userError) throw userError;
+          
+          return { success: true, user: data.user, profile: userData };
+        } catch (error) {
+          console.error('Sign in error:', error);
+          return { success: false, error: error.message };
+        }
+      }
+      
+      static async signOut() {
+        try {
+          const { error } = await supabase.auth.signOut();
+          if (error) throw error;
+          return { success: true };
+        } catch (error) {
+          console.error('Sign out error:', error);
+          return { success: false, error: error.message };
+        }
+      }
+      
+      static async getCurrentUser() {
+        try {
+          const { data: { user } } = await supabase.auth.getUser();
+          if (!user) return null;
+          
+          const { data: userData, error } = await supabase
+            .from('users')
+            .select('*')
+            .eq('id', user.id)
+            .single();
+            
+          if (error) throw error;
+          
+          return { ...user, profile: userData };
+        } catch (error) {
+          console.error('Get current user error:', error);
+          return null;
+        }
+      }
+    }
+
+    // UI Management Functions
+    function showAuthPage(pageId) {
+      document.querySelectorAll('[id$="-page"]').forEach(page => {
+        page.classList.add('hidden');
+      });
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    function showAppSection(section) {
+      document.querySelectorAll('.app-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      document.getElementById('app-' + section).classList.remove('hidden');
+      
+      // Update navigation active state
+      document.querySelectorAll('.navbar-item').forEach(item => {
+        item.classList.remove('active');
+      });
+    }
+
+    function showDashboardSection(section) {
+      document.querySelectorAll('.dashboard-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      document.getElementById('dashboard-' + section).classList.remove('hidden');
+      
+      document.querySelectorAll('.dashboard-nav-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    function showProviderSection(section) {
+      document.querySelectorAll('.provider-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      document.getElementById('provider-' + section).classList.remove('hidden');
+      
+      document.querySelectorAll('.dashboard-nav-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    function updateProgressDots(step) {
+      document.querySelectorAll('.dot').forEach((dot, index) => {
+        if (index < step) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    function showLoading(buttonId, show) {
+      const button = document.getElementById(buttonId);
+      const spinner = document.getElementById(buttonId.replace('button', 'spinner'));
+      const text = document.getElementById(buttonId.replace('button', 'button-text'));
+      
+      if (show) {
+        button.disabled = true;
+        spinner.classList.remove('hidden');
+        text.classList.add('hidden');
+      } else {
+        button.disabled = false;
+        spinner.classList.add('hidden');
+        text.classList.remove('hidden');
+      }
+    }
+
+    async function loadUserDashboard() {
+      if (!currentUser) return;
+
+      const userType = currentUser.profile.user_type;
+      
+      // Update user info in navigation
+      document.getElementById('user-name').textContent = `${currentUser.profile.first_name} ${currentUser.profile.last_name}`;
+      
+      // Show appropriate dashboard based on user type
+      if (userType === 'client') {
+        showAppSection('client-dashboard');
+        loadClientDashboard();
+      } else if (userType === 'provider') {
+        showAppSection('provider-dashboard');
+        loadProviderDashboard();
+      } else if (userType === 'seller') {
+        // For sellers, show marketplace for now
+        showAppSection('marketplace');
+      }
+    }
+
+    async function loadClientDashboard() {
+      if (!currentUser) return;
+
+      // Update user info
+      document.getElementById('client-name').textContent = `${currentUser.profile.first_name} ${currentUser.profile.last_name}`;
+      document.getElementById('dashboard-welcome').textContent = `Welcome back, ${currentUser.profile.first_name}!`;
+
+      // Load user's beauty profile
+      const { data: beautyProfile } = await supabase
+        .from('beauty_profiles')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .single();
+
+      if (beautyProfile) {
+        document.getElementById('beauty-score').textContent = '87%';
+        
+        const beautyDNAContent = document.getElementById('beauty-dna-content');
+        beautyDNAContent.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+              <div class="inline-block p-4 rounded-full bg-primary/10 mb-4">
+                <i class="fas fa-hand-sparkles text-3xl text-primary"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Skin Type</h3>
+              <p class="text-gray-600 mb-2">${beautyProfile.skin_type || 'Not specified'}</p>
+            </div>
+            <div class="text-center">
+              <div class="inline-block p-4 rounded-full bg-secondary/10 mb-4">
+                <i class="fas fa-cut text-3xl text-secondary"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Hair Profile</h3>
+              <p class="text-gray-600 mb-2">${beautyProfile.hair_type || 'Not specified'}</p>
+            </div>
+            <div class="text-center">
+              <div class="inline-block p-4 rounded-full bg-accent/10 mb-4">
+                <i class="fas fa-magic text-3xl text-accent"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Style Preferences</h3>
+              <p class="text-gray-600 mb-2">Based on your profile</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function loadProviderDashboard() {
+      if (!currentUser) return;
+
+      // Update user info
+      document.getElementById('provider-name').textContent = `${currentUser.profile.first_name} ${currentUser.profile.last_name}`;
+      document.getElementById('provider-welcome').textContent = `Welcome back, ${currentUser.profile.first_name}!`;
+
+      // Load provider's bookings
+      const { data: bookings } = await supabase
+        .from('bookings')
+        .select('*')
+        .eq('provider_id', currentUser.id);
+
+      if (bookings) {
+        const today = new Date().toDateString();
+        const todayBookings = bookings.filter(booking => 
+          new Date(booking.booking_date).toDateString() === today
+        );
+        
+        document.getElementById('today-bookings').textContent = todayBookings.length;
+        
+        // Display today's schedule
+        const scheduleContainer = document.getElementById('today-schedule');
+        if (todayBookings.length > 0) {
+          scheduleContainer.innerHTML = `
+            <div class="p-6">
+              <div class="grid grid-cols-1 divide-y">
+                ${todayBookings.map(booking => `
+                  <div class="py-4 flex items-start">
+                    <div class="w-20 text-center mr-4">
+                      <p class="text-lg font-bold text-primary">${new Date(booking.booking_date).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</p>
+                      <p class="text-xs text-gray-500">${booking.duration_minutes || 60}m</p>
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex justify-between items-start">
+                        <div>
+                          <h3 class="font-bold">${booking.service_name || 'Service'}</h3>
+                          <p class="text-sm text-gray-600">${booking.special_requests || 'No special requests'}</p>
+                        </div>
+                        <span class="bg-green-100 text-green-800 text-xs py-1 px-2 rounded-full">${booking.status}</span>
+                      </div>
+                      <div class="flex items-center mt-2">
+                        <img src="https://cdn.pixabay.com/photo/2018/01/15/07/51/woman-3083383_640.jpg" alt="Client" class="w-8 h-8 rounded-full object-cover mr-2">
+                        <span class="text-sm">Client #${booking.client_id?.slice(-6) || 'Unknown'}</span>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          scheduleContainer.innerHTML = `
+            <div class="p-8 text-center">
+              <i class="fas fa-calendar-check text-4xl text-gray-300 mb-4"></i>
+              <p class="text-gray-500">No appointments scheduled for today</p>
+            </div>
+          `;
+        }
+      }
+    }
+
+    async function logout() {
+      const result = await AuthManager.signOut();
+      if (result.success) {
+        currentUser = null;
+        document.getElementById('auth-pages').classList.remove('hidden');
+        document.getElementById('main-app').classList.add('hidden');
+        showAuthPage('login-page');
+        NotificationSystem.show('You have been logged out successfully', 'success');
+      } else {
+        NotificationSystem.show('Logout failed: ' + result.error, 'error');
+      }
+    }
+
+    function filterServices(category) {
+      NotificationSystem.show(`Showing ${category} services`, 'info');
+    }
+
+    function startBeautyQuiz() {
+      NotificationSystem.show('Starting your personalized beauty assessment...', 'info');
+    }
+
+    // Initialize Swiper
+    const testimonialSwiper = new Swiper('.testimonialSwiper', {
+      slidesPerView: 1,
+      spaceBetween: 30,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 1,
+          spaceBetween: 20,
+        },
+        768: {
+          slidesPerView: 2,
+          spaceBetween: 30,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+      },
+    });
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', async function() {
+      // Check if user is already logged in
+      currentUser = await AuthManager.getCurrentUser();
+      if (currentUser) {
+        document.getElementById('auth-pages').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+        loadUserDashboard();
+      } else {
+        showAuthPage('login-page');
+      }
+
+      // Mobile menu toggle
+      document.getElementById('mobile-menu-button').addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      // Account type selection
+      document.querySelectorAll('.account-type-option').forEach(option => {
+        option.addEventListener('click', function() {
+          document.querySelectorAll('.account-type-option').forEach(opt => {
+            opt.classList.remove('border-primary', 'bg-primary/5');
+          });
+          this.classList.add('border-primary', 'bg-primary/5');
+          selectedAccountType = this.dataset.type;
+        });
+      });
+
+      // Signup steps
+      document.getElementById('next-step-1').addEventListener('click', function() {
+        if (!selectedAccountType) {
+          NotificationSystem.show('Please select an account type', 'error');
+          return;
+        }
+        document.getElementById('signup-step-1').classList.add('hidden');
+        document.getElementById('signup-step-2').classList.remove('hidden');
+        updateProgressDots(2);
+      });
+
+      document.getElementById('back-step-2').addEventListener('click', function() {
+        document.getElementById('signup-step-2').classList.add('hidden');
+        document.getElementById('signup-step-1').classList.remove('hidden');
+        updateProgressDots(1);
+      });
+
+      document.getElementById('next-step-2').addEventListener('click', function() {
+        const firstName = document.getElementById('first-name').value;
+        const lastName = document.getElementById('last-name').value;
+        const email = document.getElementById('signup-email').value;
+        const phone = document.getElementById('phone-number').value;
+        const password = document.getElementById('signup-password').value;
+        const confirmPassword = document.getElementById('confirm-password').value;
+        
+        if (!firstName || !lastName || !email || !phone || !password || !confirmPassword) {
+          NotificationSystem.show('Please fill in all fields', 'error');
+          return;
+        }
+        
+        if (password !== confirmPassword) {
+          NotificationSystem.show('Passwords do not match', 'error');
+          return;
+        }
+        
+        if (password.length < 6) {
+          NotificationSystem.show('Password must be at least 6 characters long', 'error');
+          return;
+        }
+        
+        document.getElementById('signup-step-2').classList.add('hidden');
+        document.getElementById('signup-step-3').classList.remove('hidden');
+        updateProgressDots(3);
+      });
+
+      document.getElementById('back-step-3').addEventListener('click', function() {
+        document.getElementById('signup-step-3').classList.add('hidden');
+        document.getElementById('signup-step-2').classList.remove('hidden');
+        updateProgressDots(2);
+      });
+
+      // Complete signup
+      document.getElementById('complete-signup').addEventListener('click', async function() {
+        const firstName = document.getElementById('first-name').value;
+        const lastName = document.getElementById('last-name').value;
+        const email = document.getElementById('signup-email').value;
+        const phone = document.getElementById('phone-number').value;
+        const password = document.getElementById('signup-password').value;
+        
+        const skinType = document.getElementById('skin-type').value;
+        const hairType = document.getElementById('hair-type').value;
+        
+        const userData = {
+          type: selectedAccountType,
+          firstName,
+          lastName,
+          email,
+          phone,
+          password
+        };
+        
+        const beautyProfile = {
+          skinType,
+          hairType,
+          concerns: Array.from(document.querySelectorAll('#beauty-profile-form input[type="checkbox"]:checked'))
+            .map(checkbox => checkbox.value)
+        };
+        
+        showLoading('complete-signup', true);
+        
+        const result = await AuthManager.signUp(userData, beautyProfile);
+        
+        showLoading('complete-signup', false);
+        
+        if (result.success) {
+          NotificationSystem.show('Account created successfully!', 'success');
+          currentUser = await AuthManager.getCurrentUser();
+          document.getElementById('auth-pages').classList.add('hidden');
+          document.getElementById('main-app').classList.remove('hidden');
+          loadUserDashboard();
+        } else {
+          NotificationSystem.show('Sign up failed: ' + result.error, 'error');
+        }
+      });
+
+      // Login form
+      document.getElementById('login-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        
+        showLoading('login-button', true);
+        
+        const result = await AuthManager.signIn(email, password);
+        
+        showLoading('login-button', false);
+        
+        if (result.success) {
+          currentUser = result;
+          document.getElementById('auth-pages').classList.add('hidden');
+          document.getElementById('main-app').classList.remove('hidden');
+          loadUserDashboard();
+          NotificationSystem.show('Welcome back!', 'success');
+        } else {
+          NotificationSystem.show('Login failed: ' + result.error, 'error');
+        }
+      });
+
+      // Theme toggle
+      document.getElementById('theme-toggle').addEventListener('click', function() {
+        document.body.classList.toggle('dark');
+        const icon = this.querySelector('i');
+        if (document.body.classList.contains('dark')) {
+          icon.classList.remove('fa-moon');
+          icon.classList.add('fa-sun');
+        } else {
+          icon.classList.remove('fa-sun');
+          icon.classList.add('fa-moon');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
