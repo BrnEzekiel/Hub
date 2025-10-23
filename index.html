@@ -656,7 +656,7 @@
             </div>
             <div class="flex justify-between space-x-4 mb-6">
               <button type="button" id="back-step-3" class="btn-outline flex-1 py-3 rounded-xl font-semibold">Back</button>
-              <button type="button" id="complete-signup" class="btn-primary flex-1 py-3 rounded-xl font-semibold relative">
+              <button type="button" id="signup-button" class="btn-primary flex-1 py-3 rounded-xl font-semibold relative">
                 <span id="signup-button-text">Complete Sign Up</span>
                 <div id="signup-spinner" class="loading-spinner absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 hidden"></div>
               </button>
@@ -731,11 +731,11 @@
           </div>
           
           <div class="hidden md:flex space-x-1">
-            <a href="javascript:void(0)" class="navbar-item active" onclick="showAppSection('landing')">Home</a>
-            <a href="javascript:void(0)" class="navbar-item" onclick="showAppSection('services')">Services</a>
-            <a href="javascript:void(0)" class="navbar-item" onclick="showAppSection('marketplace')">Marketplace</a>
-            <a href="javascript:void(0)" class="navbar-item" onclick="showAppSection('styleai')">StyleAI</a>
-            <a href="javascript:void(0)" class="navbar-item">Blog</a>
+            <a href="javascript:void(0)" id="nav-landing" class="navbar-item active" onclick="showAppSection('landing')">Home</a>
+            <a href="javascript:void(0)" id="nav-services" class="navbar-item" onclick="showAppSection('services')">Services</a>
+            <a href="javascript:void(0)" id="nav-marketplace" class="navbar-item" onclick="showAppSection('marketplace')">Marketplace</a>
+            <a href="javascript:void(0)" id="nav-styleai" class="navbar-item" onclick="showAppSection('styleai')">StyleAI</a>
+            <a href="javascript:void(0)" id="nav-blog" class="navbar-item">Blog</a>
           </div>
           
           <div class="flex items-center space-x-4">
@@ -1702,7 +1702,8 @@
             <span>${message}</span>
           </div>
         `;
-        document.getElementById('notification-center').appendChild(notification);
+        // Append toast to body so it's visible regardless of panel state
+        document.body.appendChild(notification);
         
         setTimeout(() => {
           notification.classList.remove('show');
@@ -1868,6 +1869,20 @@
       document.querySelectorAll('.navbar-item').forEach(item => {
         item.classList.remove('active');
       });
+      const sectionToNavId = {
+        'landing': 'nav-landing',
+        'services': 'nav-services',
+        'marketplace': 'nav-marketplace',
+        'styleai': 'nav-styleai'
+      };
+      const navId = sectionToNavId[section];
+      if (navId) {
+        const navEl = document.getElementById(navId);
+        if (navEl) navEl.classList.add('active');
+      }
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
     }
 
     function showDashboardSection(section) {
@@ -1876,10 +1891,11 @@
       });
       document.getElementById('dashboard-' + section).classList.remove('hidden');
       
-      document.querySelectorAll('.dashboard-nav-item').forEach(item => {
-        item.classList.remove('active');
+      const items = document.querySelectorAll('#app-client-dashboard .dashboard-nav-item');
+      items.forEach(item => {
+        const onClickAttr = item.getAttribute('onclick') || '';
+        item.classList.toggle('active', onClickAttr.includes("'" + section + "'"));
       });
-      event.target.classList.add('active');
     }
 
     function showProviderSection(section) {
@@ -1888,10 +1904,11 @@
       });
       document.getElementById('provider-' + section).classList.remove('hidden');
       
-      document.querySelectorAll('.dashboard-nav-item').forEach(item => {
-        item.classList.remove('active');
+      const items = document.querySelectorAll('#app-provider-dashboard .dashboard-nav-item');
+      items.forEach(item => {
+        const onClickAttr = item.getAttribute('onclick') || '';
+        item.classList.toggle('active', onClickAttr.includes("'" + section + "'"));
       });
-      event.target.classList.add('active');
     }
 
     function updateProgressDots(step) {
@@ -2174,7 +2191,7 @@
       });
 
       // Complete signup
-      document.getElementById('complete-signup').addEventListener('click', async function() {
+      document.getElementById('signup-button').addEventListener('click', async function() {
         const firstName = document.getElementById('first-name').value;
         const lastName = document.getElementById('last-name').value;
         const email = document.getElementById('signup-email').value;
@@ -2200,11 +2217,11 @@
             .map(checkbox => checkbox.value)
         };
         
-        showLoading('complete-signup', true);
+        showLoading('signup-button', true);
         
         const result = await AuthManager.signUp(userData, beautyProfile);
         
-        showLoading('complete-signup', false);
+        showLoading('signup-button', false);
         
         if (result.success) {
           NotificationSystem.show('Account created successfully!', 'success');
@@ -2230,7 +2247,7 @@
         showLoading('login-button', false);
         
         if (result.success) {
-          currentUser = result;
+          currentUser = { ...result.user, profile: result.profile };
           document.getElementById('auth-pages').classList.add('hidden');
           document.getElementById('main-app').classList.remove('hidden');
           loadUserDashboard();
@@ -2252,6 +2269,29 @@
           icon.classList.add('fa-moon');
         }
       });
+      // Cart toggle
+      const cartButton = document.getElementById('cart-button');
+      const shoppingCart = document.getElementById('shopping-cart');
+      const closeCart = document.getElementById('close-cart');
+      if (cartButton && shoppingCart) {
+        cartButton.addEventListener('click', () => {
+          shoppingCart.classList.toggle('translate-x-full');
+        });
+      }
+      if (closeCart) {
+        closeCart.addEventListener('click', () => {
+          shoppingCart.classList.add('translate-x-full');
+        });
+      }
+
+      // Notification panel toggle
+      const notificationButton = document.getElementById('notification-button');
+      const notificationCenter = document.getElementById('notification-center');
+      if (notificationButton && notificationCenter) {
+        notificationButton.addEventListener('click', () => {
+          notificationCenter.classList.toggle('hidden');
+        });
+      }
     });
   </script>
 </body>
